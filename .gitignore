@@ -8,3 +8,7 @@ wheels/
 
 # Virtual environments
 .venv
+# Files the script generates
+ticket_analyzer.log
+report.json
+report.txt
