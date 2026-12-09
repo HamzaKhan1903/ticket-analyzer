@@ -12,3 +12,5 @@ wheels/
 ticket_analyzer.log
 report.json
 report.txt
+
+test.py

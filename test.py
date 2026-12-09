@@ -1,6 +1,9 @@
 import csv
+import datetime
 
-with open("tickets.csv", encoding="utf-8") as f:
+with open("testfile.csv", encoding="utf-8") as f:
     reader = csv.DictReader(f)
+    print(reader.fieldnames)
     for row in reader:
-        print(row)
+        print(repr(reader.fieldnames))
+

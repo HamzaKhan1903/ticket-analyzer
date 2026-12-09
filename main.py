@@ -2,6 +2,7 @@ import logging
 import json
 from datetime import datetime
 import csv
+import sys
 
 logging.basicConfig(
     filename="ticket_analyzer.log",
@@ -9,7 +10,7 @@ logging.basicConfig(
     format="%(asctime)s %(levelname)s %(message)s"
 )
 
-
+FILE_NAME = "tickets.csv"
 SLA_HOURS = {"P1": 4, "P2": 8, "P3": 24, "P4": 72}
 VALID_PRIORITIES = set(SLA_HOURS)
 VALID_STATUSES = {"Open", "In Progress", "Resolved", "Closed"}
@@ -27,7 +28,7 @@ def validate_row(row: dict, seen_ids: set) -> str | None:
     except ValueError:
         return "bad date format"
     if row["category"] == "":
-            return "***missing category***"
+        return "***missing category***"
     priority = row["priority"].strip().upper()
     if priority not in VALID_PRIORITIES:
         return "Undefined priority"
@@ -55,15 +56,30 @@ seen_ids = set()
 valid = []
 skipped = 0
 
-with open("tickets.csv", encoding="utf-8") as f:
-    reader = csv.DictReader(f)
-    for row in reader:
-        reason = validate_row(row, seen_ids)
-        if reason:
-            logging.warning(f"{row['ticket_id']} skipped: {reason}")
-            skipped += 1
-        else:
-            seen_ids.add(row["ticket_id"])
-            valid.append(row)
-        
-    print(f"{len(valid)} valid and {skipped} skipped tickets ")
+if not FILE_NAME.endswith(".csv"):
+    logging.error(f"Invalid extension for '{FILE_NAME}' expected a .csv file")
+    sys.exit(f"Invalid extension for '{FILE_NAME}' expected a .csv file")
+try:
+    with open(FILE_NAME, encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        if reader.fieldnames is None:
+            header_message = (f"Blank file no columns found in '{FILE_NAME}'")
+            logging.error(header_message)
+            sys.exit(header_message)
+        missing_column = REQUIRED_COLUMNS - set(reader.fieldnames)
+        if missing_column:
+            missing_column_message = (f" Missing required columns: {missing_column} ")
+            logging.error(missing_column_message)
+            sys.exit(missing_column_message)
+        for row in reader:
+            reason = validate_row(row, seen_ids)
+            if reason:
+                logging.warning(f"{row['ticket_id']} skipped: {reason}")
+                skipped += 1
+            else:
+                seen_ids.add(row["ticket_id"])
+                valid.append(row)
+except FileNotFoundError:
+    logging.error(f"File not found: '{FILE_NAME}' does not exist.")
+    sys.exit(f"File not found: '{FILE_NAME}' does not exist.")          
+print(f"{len(valid)} valid and {skipped} skipped tickets ")

@@ -1,0 +1,31 @@
+ticket_id,created_at,category,priority,status,assigned_to,title
+T-1001,2026-11-02 08:14,Access,P3,Closed,Priya,2.5,Password reset for finance user
+T-1002,2026-11-02 09:40,Hardware,P2,Closed,Marcus,6,Laptop not powering on
+T-1003,2026-11-03 10:05,Email,P3,Resolved,Priya,1.25,Shared mailbox not showing in Outlook
+T-1004,2026-11-03 13:22,Network,P1,Closed,Daniel,3,VPN down for remote staff
+T-1005,2026-11-04 07:58,Software,P4,Closed,Marcus,24,Request to install Visio
+T-1006,2026-11-05 11:30,Access,P2,Resolved,Daniel,0.75,MFA locked out before client meeting
+T-1007,2026-11-06 15:45,Printer,P4,Closed,Priya,5,Printer jam on 3rd floor
+T-1008,2026-11-07 09:12,Email,P2,Closed,Daniel,4,Emails bouncing from external domain
+T-1009,2026-11-09 08:30,Hardware,P3,Resolved,Marcus,30,Docking station flickering
+T-1010,2026-11-10 14:05,Access,P3,Closed,Priya,1,New hire account setup
+T-1011,2026-11-12 10:48,Network,P2,Closed,Daniel,8,Slow Wi-Fi in boardroom
+T-1012,2026-11-13 16:20,Software,P3,Resolved,Marcus,12,Teams crashing on startup
+T-1013,2026-11-16 09:00,Access,P1,Closed,Daniel,0.5,CEO account compromised alert
+T-1014,2026-11-18 11:15,Printer,P4,Resolved,Priya,48,Toner replacement request
+T-1015,2026-11-20 13:40,Email,P3,Closed,Marcus,2,Calendar invites not syncing on phone
+T-1016,2026-11-24 08:05,Hardware,P2,In Progress,Marcus,,Monitor cracked during move
+T-1017,2026-11-26 10:30,Software,P3,Open,,,Adobe licence expired
+T-1018,2026-11-28 15:10,Network,P3,In Progress,Daniel,,Intermittent drops on VPN
+T-1019,2026-12-01 09:25,Access,P2,Open,Priya,,Shared drive permissions for HR
+T-1020,2026-12-02 12:00,Email,P4,Open,,,Request for new distribution list
+T-1021,2026-12-03 08:45,Hardware,P3,In Progress,Marcus,,Keyboard keys sticking
+T-1022,2026-12-04 14:30,Software,P2,Open,Daniel,,Accounting software update failing
+T-1023,2026-12-05 10:10,Access,P5,Open,Priya,,Badge access for new office
+T-1024,2026-12-05 11:55,Network,P2,Closed,Daniel,-3,Switch port disabled in warehouse
+T-1025,12/06/2026 09:00,Printer,P3,Open,Marcus,,Scanner sending blank pages
+T-1026,2026-12-06 13:20,,P3,Open,Priya,,User cannot open attachments
+T-1027,2026-12-07 08:40,Email,P3,Resolved,Priya,,Out of office not working
+T-1003,2026-12-07 10:15,Software,P4,Open,,,Duplicate entry of earlier ticket
+,2026-12-07 15:30,Hardware,P2,Open,Marcus,,Mouse not working
+T-1030,2026-12-07 16:45,Access,P1,Open,Daniel,,Suspicious login from overseas
