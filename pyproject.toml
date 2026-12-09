@@ -1,0 +1,17 @@
+[project]
+name = "ticket-analyzer"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Mohammed Hamza Khan", email = "233200421+HamzaKhan1903@users.noreply.github.com" }
+]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+ticket-analyzer = "ticket_analyzer:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
