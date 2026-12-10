@@ -102,6 +102,9 @@ for ticket in valid:
 
 print(cat)
 # Output: {'Access': 1, 'Hardware': 1}
+category_count = {}
+priority_count = {}
+status_count = {}
 
 '''for ticket in valid:
     cat = ticket["category"]
