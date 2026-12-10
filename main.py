@@ -48,8 +48,14 @@ def validate_row(row: dict, seen_ids: set) -> str | None:
         if row["resolution_hours"] != "":
             return "Open and In Progress tickets must have empty hours"
     return None
-    
 
+# Function for counting teh valid tickets by fields/headers
+def count_by_field(tickets: list, field: str) -> dict:
+    count = {}
+    for ticket in tickets:
+        value = ticket[field]
+        count[value] = count.get(value, 0) + 1
+    return count
 
 # 2. OPEN the file, LOOP, and CALL the checker for each row
 seen_ids = set()
@@ -79,6 +85,7 @@ try:
             else:
                 seen_ids.add(row["ticket_id"])
                 row["priority"] = row["priority"].strip().upper()
+                row["status"] = row["status"].strip()
                 valid.append(row)
 except FileNotFoundError:
     logging.error(f"File not found: '{FILE_NAME}' does not exist.")
@@ -90,18 +97,13 @@ if not valid:
     else:
         logging.error(f"All the rows in '{FILE_NAME}' are invalid")
         sys.exit(f"check the log file all the {skipped} rows in '{FILE_NAME}' are invalid")
-logging.info(f"Run finished: '{FILE_NAME}'")        
+logging.info(f"Run finished: {len(valid)} valid and {skipped} skipped tickets in '{FILE_NAME}'")        
 print(f"{len(valid)} valid and {skipped} skipped tickets.")
 
 total_tickets = len(valid)
 
 data_quality = skipped
-def count_by_field(tickets: list, field: str) -> dict:
-    count = {}
-    for ticket in tickets:
-        value = ticket[field]
-        count[value] = count.get(value, 0) + 1
-    return count
+
 
 category_count = count_by_field(valid, "category")
 priority_count = count_by_field(valid, "priority")
@@ -112,4 +114,4 @@ status_count = count_by_field(valid, "status")
 print(f"Volume of tickets by category is '{category_count}'")
 print(f"Volume of tickets by priority is '{priority_count}'")
 print(f"Volume of tickets by status is '{status_count}'")
-print(f"Total '{total_tickets}' were created.")
+print(f"Total {total_tickets} were created.")
