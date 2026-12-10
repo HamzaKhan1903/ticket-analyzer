@@ -111,7 +111,7 @@ status_count = count_by_field(valid, "status")
 
 
 
-print(f"Volume of tickets by category is '{category_count}'")
-print(f"Volume of tickets by priority is '{priority_count}'")
-print(f"Volume of tickets by status is '{status_count}'")
+print(f"Volume of tickets by category is {category_count}")
+print(f"Volume of tickets by priority is {priority_count}'")
+print(f"Volume of tickets by status is {status_count}")
 print(f"Total {total_tickets} were created.")
