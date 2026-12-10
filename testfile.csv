@@ -1,4 +1,4 @@
-ticket_id,created_at,category,priority,status,assigned_to,title
+ticket_id,created_at,category,priority,status,assigned_to,resolution_hours,title
 T-1001,2026-11-02 08:14,Access,P3,Closed,Priya,2.5,Password reset for finance user
 T-1002,2026-11-02 09:40,Hardware,P2,Closed,Marcus,6,Laptop not powering on
 T-1003,2026-11-03 10:05,Email,P3,Resolved,Priya,1.25,Shared mailbox not showing in Outlook

@@ -10,7 +10,7 @@ logging.basicConfig(
     format="%(asctime)s %(levelname)s %(message)s"
 )
 
-FILE_NAME = "tickets.csv"
+FILE_NAME = "testfile.csv"
 SLA_HOURS = {"P1": 4, "P2": 8, "P3": 24, "P4": 72}
 VALID_PRIORITIES = set(SLA_HOURS)
 VALID_STATUSES = {"Open", "In Progress", "Resolved", "Closed"}
@@ -55,7 +55,7 @@ def validate_row(row: dict, seen_ids: set) -> str | None:
 seen_ids = set()
 valid = []
 skipped = 0
-
+logging.info(f"Run started: '{FILE_NAME}'")
 if not FILE_NAME.endswith(".csv"):
     logging.error(f"Invalid extension for '{FILE_NAME}' expected a .csv file")
     sys.exit(f"Invalid extension for '{FILE_NAME}' expected a .csv file")
@@ -81,5 +81,13 @@ try:
                 valid.append(row)
 except FileNotFoundError:
     logging.error(f"File not found: '{FILE_NAME}' does not exist.")
-    sys.exit(f"File not found: '{FILE_NAME}' does not exist.")          
-print(f"{len(valid)} valid and {skipped} skipped tickets ")
+    sys.exit(f"File not found: '{FILE_NAME}' does not exist.")   
+if not valid:
+    if skipped == 0:
+        logging.error(f"No data rows in '{FILE_NAME}'")
+        sys.exit(f"No data rows in '{FILE_NAME}'")
+    else:
+        logging.error(f"All the rows in '{FILE_NAME}' are invalid")
+        sys.exit(f"check the log file all the {skipped} rows in '{FILE_NAME}' are invalid")
+logging.info(f"Run finished: '{FILE_NAME}'")        
+print(f"{len(valid)} valid and {skipped} skipped tickets.")
