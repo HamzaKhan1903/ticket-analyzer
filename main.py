@@ -78,6 +78,7 @@ try:
                 skipped += 1
             else:
                 seen_ids.add(row["ticket_id"])
+                row["priority"] = row["priority"].strip().upper()
                 valid.append(row)
 except FileNotFoundError:
     logging.error(f"File not found: '{FILE_NAME}' does not exist.")
@@ -91,3 +92,24 @@ if not valid:
         sys.exit(f"check the log file all the {skipped} rows in '{FILE_NAME}' are invalid")
 logging.info(f"Run finished: '{FILE_NAME}'")        
 print(f"{len(valid)} valid and {skipped} skipped tickets.")
+
+total_tickets = len(valid)
+
+data_quality = skipped
+def count_by_field(tickets: list, field: str) -> dict:
+    count = {}
+    for ticket in tickets:
+        value = ticket[field]
+        count[value] = count.get(value, 0) + 1
+    return count
+
+category_count = count_by_field(valid, "category")
+priority_count = count_by_field(valid, "priority")
+status_count = count_by_field(valid, "status")
+
+
+
+print(f"Volume of tickets by category is '{category_count}'")
+print(f"Volume of tickets by priority is '{priority_count}'")
+print(f"Volume of tickets by status is '{status_count}'")
+print(f"Total '{total_tickets}' were created.")
