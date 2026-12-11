@@ -15,6 +15,7 @@ SLA_HOURS = {"P1": 4, "P2": 8, "P3": 24, "P4": 72}
 VALID_PRIORITIES = set(SLA_HOURS)
 VALID_STATUSES = {"Open", "In Progress", "Resolved", "Closed"}
 REQUIRED_COLUMNS = {"ticket_id", "created_at", "category", "priority", "status", "assigned_to", "resolution_hours"}
+OPEN_STATUSES = {"Open", "In Progress"}
 
 # 1. DEFINE the checker (nothing runs yet)
 # Here we have all row level checkers - id, date,status, category, hours
@@ -115,3 +116,19 @@ status_count = {}
 
     stat = ticket["status"]
     status_count[stat] = status_count.get(stat, 0) +1'''
+def count_by_field(tickets: list, field: str) -> dict:
+    count = {}
+    for ticket in tickets:
+        value = ticket[field]
+        count[value] = count.get(value, 0) + 1
+    return count
+
+
+unassigned_ids = []
+for ticket in valid:
+    if ticket["status"] in OPEN_STATUSES and not ticket["assigned_to"].strip():
+        unassigned_ids.append(ticket["ticket_id"])
+print(f"There are '{len(unassigned_ids)}' tickets in Open and In progress state that are unassigned")
+print(f"Here is the list of unassigned tickets: {unassigned_ids}")
+
+print(category_count.items())

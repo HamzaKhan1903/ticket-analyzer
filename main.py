@@ -10,7 +10,7 @@ logging.basicConfig(
     format="%(asctime)s %(levelname)s %(message)s"
 )
 
-FILE_NAME = "testfile.csv"
+FILE_NAME = "tickets.csv"
 SLA_HOURS = {"P1": 4, "P2": 8, "P3": 24, "P4": 72}
 VALID_PRIORITIES = set(SLA_HOURS)
 VALID_STATUSES = {"Open", "In Progress", "Resolved", "Closed"}
@@ -171,8 +171,45 @@ for breach in breaches:
     print(f"{breach['ticket_id']} breached by {breach['hours_over']} hours")
        
         
+oldest_for_report = []
+for ticket in oldest_five:
+    oldest_for_report.append({
+        "ticket_id": ticket["ticket_id"],
+        "created_at": ticket["created_at"],
+        "priority": ticket["priority"]
+    })
 
 
+report = {"total_valid_tickets": total_tickets, "total_tickets_in_file": total_in_file, "skipped_tickets": skipped, 
+          "count_by_category": category_count, "count_by_priority": priority_count, "count_by_status": status_count, 
+          "unassigned_tickets": unassigned_ids, "high_priority_tickets": high_priority_ids, 
+          "high_priority_ticket_count": high_priority_count, "oldest_tickets":oldest_for_report, "breached_tickets": breaches}
+with open("report.json", "w", encoding="utf-8") as f:
+    json.dump(report, f, indent=2)
+print(report)
+
+with open("report.txt", "w", encoding="utf-8") as f:
+    print("***Ticket report***", file=f)
+    print(f"Total tickets in file: {total_in_file} ({total_tickets} valid tickets and {skipped} skipped tickets.)\n", file=f)
+    print("Tickets by category:", file=f)
+    for category, count in category_count.items():
+        print(f" {category}: {count}", file=f)
+    print(file=f )
+    print("Tickets by priority:", file=f)
+    for priority, count in priority_count.items():
+        print(f" {priority}: {count}", file=f)
+    print(file=f )
+    print("Tickets by status:", file=f)
+    for status, count in status_count.items():
+        print(f" {status}: {count}", file=f)
+    print(f"\nThere are {len(unassigned_ids)} tickets in Open and In progress state that are unassigned\nList of unassigned tickets: {unassigned_ids}", file=f)
+    print(f"\nHere are open high priority tickets - P1: {high_priority_count.get('P1', 0)}, P2: {high_priority_count.get('P2', 0)}\nList of ticket ids: {high_priority_ids}", file=f)
+    print("\nFor oldest open ticket:", file=f)
+    for ticket in oldest_for_report:
+        print(f"Ticket_id: {ticket['ticket_id']} created at {ticket['created_at']} with priority {ticket['priority']}", file=f)
+    print(f"\nSLA breaches: {len(breaches)}", file=f)
+    for breach in breaches:
+        print(f"{breach['ticket_id']} breached by {breach['hours_over']} hours", file=f)
 
 
 
